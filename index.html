@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dtpZp+ppM8OvAPNS0wJFrQXjC7yqlr7lJZPHY2b5AVM=' 'sha256-PGfZhrAbr12WPJNZyeC5lZK2JXe5TBo9veQ321CvtJE=' 'sha256-V/392bT6+drts3ekat+z2BGEfUJEcwTahNxjuck7sJA=' 'sha256-aKI9z5xDfQ4Sg0QCcg/qWO565FTqbBby6XSGtZQ3KCo=' 'sha256-zAY2jMc64sQt6RSfEfSEuCSe3wtkWHivq3mnNTmcYx4=' 'sha256-L5002tBUGEIeLkcaoNHU/veWtUiAGak8eUTB41a99E0=' 'sha256-gYHmsa6PsJZu2h2RqD2Aco0vwIl0ZKJFT3SzkfIMMwU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src data:; connect-src https://lite-api.jup.ag https://api.geckoterminal.com https://api.dexscreener.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dtpZp+ppM8OvAPNS0wJFrQXjC7yqlr7lJZPHY2b5AVM=' 'sha256-PGfZhrAbr12WPJNZyeC5lZK2JXe5TBo9veQ321CvtJE=' 'sha256-V/392bT6+drts3ekat+z2BGEfUJEcwTahNxjuck7sJA=' 'sha256-O7ie3Qt1vlUK6qQv1XIt1fi1d069QybBIKJ/fPuke1I=' 'sha256-zAY2jMc64sQt6RSfEfSEuCSe3wtkWHivq3mnNTmcYx4=' 'sha256-L5002tBUGEIeLkcaoNHU/veWtUiAGak8eUTB41a99E0=' 'sha256-gYHmsa6PsJZu2h2RqD2Aco0vwIl0ZKJFT3SzkfIMMwU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src data:; connect-src https://lite-api.jup.ag https://api.geckoterminal.com https://api.dexscreener.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Locked In ($LOCKEDIN) | Official site</title>
@@ -1346,7 +1346,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
       hardOpen = true; hardBtn.disabled = false;
       hardNote.textContent = 'Unlocked at 100 holders.';
     };
-    openHard(window.LI_HOLDERS);
+    openHard(HARD_AT); // 100 holders reached Jan 1, 2027: hard mode stays unlocked
     document.addEventListener('li:holders', e => openHard(e.detail));
   }
 }
