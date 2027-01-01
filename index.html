@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dtpZp+ppM8OvAPNS0wJFrQXjC7yqlr7lJZPHY2b5AVM=' 'sha256-PGfZhrAbr12WPJNZyeC5lZK2JXe5TBo9veQ321CvtJE=' 'sha256-aklOCNNCF9OWqiOzGf9Qs2dN/JBoS/RizAWgf996ZWg=' 'sha256-x1x9IuCGP8MsMYqJB7c8HhRVigorWQvQfnDMH7UfT90=' 'sha256-zAY2jMc64sQt6RSfEfSEuCSe3wtkWHivq3mnNTmcYx4=' 'sha256-L5002tBUGEIeLkcaoNHU/veWtUiAGak8eUTB41a99E0=' 'sha256-gYHmsa6PsJZu2h2RqD2Aco0vwIl0ZKJFT3SzkfIMMwU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src data:; connect-src https://lite-api.jup.ag https://api.geckoterminal.com https://api.dexscreener.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dtpZp+ppM8OvAPNS0wJFrQXjC7yqlr7lJZPHY2b5AVM=' 'sha256-PGfZhrAbr12WPJNZyeC5lZK2JXe5TBo9veQ321CvtJE=' 'sha256-V/392bT6+drts3ekat+z2BGEfUJEcwTahNxjuck7sJA=' 'sha256-aKI9z5xDfQ4Sg0QCcg/qWO565FTqbBby6XSGtZQ3KCo=' 'sha256-zAY2jMc64sQt6RSfEfSEuCSe3wtkWHivq3mnNTmcYx4=' 'sha256-L5002tBUGEIeLkcaoNHU/veWtUiAGak8eUTB41a99E0=' 'sha256-gYHmsa6PsJZu2h2RqD2Aco0vwIl0ZKJFT3SzkfIMMwU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src data:; connect-src https://lite-api.jup.ag https://api.geckoterminal.com https://api.dexscreener.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Locked In ($LOCKEDIN) | Official site</title>
@@ -678,6 +678,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
     });
     list.insertBefore(now, next); // on phones the dot's row sits just before the next goal
     count.textContent = holders(n);
+    window.LI_HOLDERS = n;
+    document.dispatchEvent(new CustomEvent('li:holders', { detail: n }));
     sr.textContent = ' ' + holders(n) + ' so far.';
     now.classList.add('is-on');
     if (first && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -930,6 +932,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .gm-over{padding:20px}
 .gm-sub{font-size:16px}
 }
+.gm-mode{display:inline-flex;gap:4px;margin:24px 0 0;padding:4px;border:1px solid rgba(245,245,243,.22);border-radius:999px}
+.gm-mode-btn{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:#a8a8a3;font:700 15px var(--text);cursor:pointer}
+.gm-mode-btn:hover:not(:disabled){color:var(--paper)}
+.gm-mode-btn[aria-pressed=true]{background:var(--paper);color:#0a0a0a}
+.gm-mode-btn[data-mode=hard][aria-pressed=true]{background:var(--red)}
+.gm-mode-btn:disabled{cursor:not-allowed;opacity:.45}
+.gm-mode-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.gm-hard-note{margin:10px 0 0;font-size:14px;color:var(--dim)}
+.gm-hud-mode{margin-left:10px;padding:2px 9px 3px;border-radius:999px;background:var(--red);color:#0a0a0a;font-weight:800}
+.gm-hud-mode[hidden]{display:none}
 </style>
 <section class="gm night" id="game" aria-labelledby="gm-title">
   <div class="wrap gm-grid">
@@ -937,6 +949,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
       <p class="gm-label">The Locked In game</p>
       <h2 id="gm-title">Crack the Lock</h2>
       <p class="gm-how" id="gm-how">Tap (or press Space) when the marker hits the red notch. Three clean hits and it locks in. Every lock spins faster. One miss and it&rsquo;s over.</p>
+      <div class="gm-mode" role="group" aria-label="Game mode">
+        <button class="gm-mode-btn" type="button" data-mode="normal" aria-pressed="true">Normal</button>
+        <button class="gm-mode-btn" type="button" data-mode="hard" aria-pressed="false" disabled>Hard mode</button>
+      </div>
+      <p class="gm-hard-note" id="gm-hard-note">Hard mode unlocks at 100 holders.</p>
       <ul class="gm-stats">
         <li><small>Level</small><b id="gm-level">1</b></li>
         <li><small>Best</small><b id="gm-best">0</b></li>
@@ -984,7 +1001,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
         </g>
       </svg>
       <div class="gm-hud">
-        <span>Level <b id="gm-hud-level">1</b></span>
+        <span>Level <b id="gm-hud-level">1</b><span class="gm-hud-mode" id="gm-hud-mode" hidden>Hard mode</span></span>
         <button class="gm-mute" id="gm-mute" type="button" aria-pressed="false" aria-label="Mute the game sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="gm-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="gm-off" d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
       <div class="gm-stamp" id="gm-stamp" aria-hidden="true">LOCKED IN.</div>
@@ -1040,7 +1057,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
       ticks.append(l);
     }
 
-    let best = Math.max(0, parseInt(store.get('gm-best'), 10) || 0);
+    // Normal and hard mode keep separate high scores.
+    const bestKey = m => m === 'hard' ? 'gm-best-hard' : 'gm-best';
+    const bests = { normal: Math.max(0, parseInt(store.get('gm-best'), 10) || 0), hard: Math.max(0, parseInt(store.get('gm-best-hard'), 10) || 0) };
+    let mode = 'normal', hardOpen = false, best = bests.normal;
     let muted = store.get('gm-mute') === '1';
     $('gm-best').textContent = best;
     muteBtn.setAttribute('aria-pressed', muted);
@@ -1155,8 +1175,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
     let state = 'idle', level = 1, pin = 0, dir = 1, speed = 36, w = 25, phi = -90;
     let travel = 0, travel0 = 0, theta0 = -90, theta = -90, near = 0, far = 0, locks = 0, overAt = 0;
     let raf = 0, last = 0, onScreen = false, lockTimer = 0;
-    const speedFor = L => Math.min(120 + 21 * (L - 1), 410);                    // degrees per second
-    const halfFor = (L, p) => Math.max(7, 25 - 1.6 * (L - 1)) * (1 - .075 * p); // half the notch, in degrees
+    // degrees per second; hard mode spins 40% faster from the first lock
+    const speedFor = L => mode === 'hard' ? Math.min((120 + 21 * (L - 1)) * 1.4 + 20, 520) : Math.min(120 + 21 * (L - 1), 410);
+    // half the notch, in degrees; hard mode's notch is about two thirds the size
+    const halfFor = (L, p) => { const h = Math.max(7, 25 - 1.6 * (L - 1)) * (1 - .075 * p); return mode === 'hard' ? Math.max(5.5, h * .68) : h; };
 
     const showView = v => {
       over.hidden = !v;
@@ -1197,7 +1219,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
     };
     const lockIt = () => {
       state = 'locked'; locks++;
-      if (locks > best) { best = locks; store.set('gm-best', best); $('gm-best').textContent = best; }
+      if (locks > best) { best = bests[mode] = locks; store.set(bestKey(mode), best); $('gm-best').textContent = best; }
       setNotch(phi, 0);
       Sound.lock();
       shackleTo(0, 90);
@@ -1222,7 +1244,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
       board.classList.remove('gm-nudge'); void board.offsetWidth;
       if (motion()) board.classList.add('gm-nudge');
       $('gm-end-title').textContent = late ? 'Too late.' : 'Missed.';
-      $('gm-end-line').innerHTML = 'You reached level <b>' + level + '</b> and cracked <b>' + locks + '</b> ' + (locks === 1 ? 'lock' : 'locks') + '. Best: <b>' + best + '</b>.';
+      $('gm-end-line').innerHTML = 'You reached level <b>' + level + '</b> and cracked <b>' + locks + '</b> ' + (locks === 1 ? 'lock' : 'locks') + (mode === 'hard' ? ' in hard mode' : '') + '. Best: <b>' + best + '</b>.';
       showView('end');
       say((late ? 'Too late. ' : 'Missed. ') + 'Level ' + level + '. ' + locks + ' cracked. Best ' + best + '.');
     };
@@ -1293,10 +1315,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
       }
     };
     $('gm-share').addEventListener('click', () => {
-      const t = 'I cracked ' + locks + (locks === 1 ? ' lock' : ' locks') + ' on lockedincoin.com \u{1F512} How locked in are you?';
+      const t = 'I cracked ' + locks + (locks === 1 ? ' lock' : ' locks') + (mode === 'hard' ? ' in hard mode' : '') + ' on lockedincoin.com \u{1F512} How locked in are you?';
       if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ text: t }).catch(() => {}); return; }
       copyText(t);
     });
+
+    // --- hard mode: opens at 100 holders (the milestones section shares the live count) ---
+    const HARD_AT = 100;
+    const modeBtns = [...sec.querySelectorAll('.gm-mode-btn')], hardBtn = sec.querySelector('.gm-mode-btn[data-mode="hard"]');
+    const hardNote = $('gm-hard-note'), hudMode = $('gm-hud-mode'), how = $('gm-how'), howBase = how.innerHTML;
+    const setMode = m => {
+      if (m === mode || (m === 'hard' && !hardOpen)) return;
+      mode = m;
+      clearTimeout(lockTimer);
+      if (state !== 'idle') { // a run in progress ends; the new mode starts from its own level 1
+        state = 'idle'; level = 1; pin = 0; dir = 1; theta0 = theta; travel0 = travel;
+        stamp.classList.remove('is-on'); shackleTo(1, 250);
+        pins.forEach(p => p.classList.remove('is-on')); led.classList.remove('is-on');
+        setNotch(-90, 25); setLevel(); showView('idle');
+      }
+      best = bests[mode]; $('gm-best').textContent = best;
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+      hudMode.hidden = mode !== 'hard';
+      how.innerHTML = mode === 'hard' ? howBase + ' <b>Hard mode:</b> faster spins, smaller notches, its own high score.' : howBase;
+      say(mode === 'hard' ? 'Hard mode on.' : 'Normal mode on.');
+    };
+    modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    const openHard = n => {
+      if (hardOpen || !(n >= HARD_AT)) return;
+      hardOpen = true; hardBtn.disabled = false;
+      hardNote.textContent = 'Unlocked at 100 holders.';
+    };
+    openHard(window.LI_HOLDERS);
+    document.addEventListener('li:holders', e => openHard(e.detail));
   }
 }
 </script>
