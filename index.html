@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dtpZp+ppM8OvAPNS0wJFrQXjC7yqlr7lJZPHY2b5AVM=' 'sha256-PGfZhrAbr12WPJNZyeC5lZK2JXe5TBo9veQ321CvtJE=' 'sha256-V/392bT6+drts3ekat+z2BGEfUJEcwTahNxjuck7sJA=' 'sha256-O7ie3Qt1vlUK6qQv1XIt1fi1d069QybBIKJ/fPuke1I=' 'sha256-zAY2jMc64sQt6RSfEfSEuCSe3wtkWHivq3mnNTmcYx4=' 'sha256-L5002tBUGEIeLkcaoNHU/veWtUiAGak8eUTB41a99E0=' 'sha256-gYHmsa6PsJZu2h2RqD2Aco0vwIl0ZKJFT3SzkfIMMwU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src data:; connect-src https://lite-api.jup.ag https://api.geckoterminal.com https://api.dexscreener.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dtpZp+ppM8OvAPNS0wJFrQXjC7yqlr7lJZPHY2b5AVM=' 'sha256-e7q5Hch3OxYEJgiGBHcZQlFu+hTnOIvL7GxXLT+V0wQ=' 'sha256-V/392bT6+drts3ekat+z2BGEfUJEcwTahNxjuck7sJA=' 'sha256-O7ie3Qt1vlUK6qQv1XIt1fi1d069QybBIKJ/fPuke1I=' 'sha256-zAY2jMc64sQt6RSfEfSEuCSe3wtkWHivq3mnNTmcYx4=' 'sha256-L5002tBUGEIeLkcaoNHU/veWtUiAGak8eUTB41a99E0=' 'sha256-gYHmsa6PsJZu2h2RqD2Aco0vwIl0ZKJFT3SzkfIMMwU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src data:; connect-src https://lite-api.jup.ag https://api.geckoterminal.com https://api.dexscreener.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Locked In ($LOCKEDIN) | Official site</title>
@@ -299,7 +299,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
           <div class="lv3-tip" id="lv3-tip" aria-hidden="true"><b></b><span></span></div>
         </div>
         <p class="lv3-sr" id="lv3-sum"></p>
-        <a class="lv3-src" href="https://www.geckoterminal.com/solana/pools/HGUXf54WD155XsoLzjZwfB23VZFyUsHGvEptwUvC4bMt">Source: GeckoTerminal</a>
+        <a class="lv3-src" href="https://www.geckoterminal.com/solana/pools/DeyyBLHc5voFwkawWtV8qULv5eQK2wFLmeaD8ieZ92ZR">Source: GeckoTerminal</a>
       </figure>
       <dl class="lv3-stats">
         <div><dt>Market cap</dt><dd id="lv3-mcap"></dd></div>
@@ -307,7 +307,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
         <div><dt>24h buys / sells</dt><dd id="lv3-trades"></dd></div>
         <div><dt>24h change</dt><dd id="lv3-change"></dd></div>
       </dl>
-      <p class="lv3-links"><a href="https://pump.fun/coin/EG7yxtayxVs4U93Cg2FNV51b3nUAj11rQz6wGeq8pump">Open chart on pump.fun</a><a href="https://dexscreener.com/solana/hguxf54wd155xsolzjzwfb23vzfyushgveptwuvc4bmt">DexScreener</a></p>
+      <p class="lv3-links"><a href="https://pump.fun/coin/EG7yxtayxVs4U93Cg2FNV51b3nUAj11rQz6wGeq8pump">Open chart on pump.fun</a><a href="https://dexscreener.com/solana/deyyblhc5vofwkawwtv8qulv5eqk2wflmead8iez92zr">DexScreener</a></p>
     </div>
   </div>
 </section>
@@ -316,7 +316,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
   // Who's locked in: holders and 24h stats from Jupiter, the line from GeckoTerminal's hourly closes plus Jupiter's live market cap.
   // Loads once right away, then every minute while the section is on screen. If live data fails, the preview's
   // window.LI_SNAPSHOT is drawn the same way; with neither, the section stays one line pointing to pump.fun.
-  const CA = 'EG7yxtayxVs4U93Cg2FNV51b3nUAj11rQz6wGeq8pump', POOL = 'HGUXf54WD155XsoLzjZwfB23VZFyUsHGvEptwUvC4bMt';
+  const CA = 'EG7yxtayxVs4U93Cg2FNV51b3nUAj11rQz6wGeq8pump';
+  // the pump.fun bonding curve until graduation on Jan 1, 2027, then the PumpSwap pool; both are read and joined
+  const POOLS = ['HGUXf54WD155XsoLzjZwfB23VZFyUsHGvEptwUvC4bMt', 'DeyyBLHc5voFwkawWtV8qULv5eQK2wFLmeaD8ieZ92ZR'];
   const SUPPLY = 999996287, MIN = 60e3, LAUNCH = Date.UTC(2026, 11, 25, 22, 28), NS = 'http://www.w3.org/2000/svg';
   const lv = document.getElementById('live'), count = document.getElementById('lv-num'), $ = id => document.getElementById('lv3-' + id);
   const plot = $('plot'), svg = plot.querySelector('svg'), tip = $('tip'), g = s => svg.querySelector('.lv3-' + s);
@@ -362,9 +364,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
     return out.filter((p, i) => !i || p.t > out[i - 1].t);
   }
   // 1,000 candles reach back to launch: hourly for the first 40 days, then 4-hourly, then daily
-  function historyUrl() {
+  function historyUrl(pool) {
     const age = (Date.now() - LAUNCH) / 864e5, [frame, agg] = age < 40 ? ['hour', 1] : age < 160 ? ['hour', 4] : ['day', 1];
-    return 'https://api.geckoterminal.com/api/v2/networks/solana/pools/' + POOL + '/ohlcv/' + frame + '?aggregate=' + agg + '&limit=1000&currency=usd';
+    return 'https://api.geckoterminal.com/api/v2/networks/solana/pools/' + pool + '/ohlcv/' + frame + '?aggregate=' + agg + '&limit=1000&currency=usd';
+  }
+  // both pools' closes in time order; an hour both pools traded keeps the PumpSwap close
+  function history() {
+    return Promise.allSettled(POOLS.map(p => get(historyUrl(p)).then(j => closes(j.data.attributes.ohlcv_list)))).then(rs => {
+      const all = [].concat(...rs.map(r => r.status === 'fulfilled' ? r.value : []));
+      if (!all.length) throw 0;
+      all.sort((a, b) => a.t - b.t);
+      return all.filter((p, i) => i === all.length - 1 || p.t !== all[i + 1].t);
+    });
   }
 
   let hist = null, histAt = -1e9, have = null, pts = null, geo = null, inView = false, drawn = false, shown = 0, at = -1;
@@ -376,7 +387,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
     if (fresh) histAt = last;
     const [c, h] = await Promise.allSettled([
       get('https://lite-api.jup.ag/tokens/v2/search?query=' + CA).then(coin),
-      fresh ? get(historyUrl()).then(j => closes(j.data.attributes.ohlcv_list)) : null
+      fresh ? history() : null
     ]);
     if (h.status === 'fulfilled' && h.value && h.value.length) hist = h.value;
     if (c.status === 'fulfilled') return show(c.value);
